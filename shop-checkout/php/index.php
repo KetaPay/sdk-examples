@@ -91,7 +91,6 @@ if ($method === 'POST' && $path === '/checkout') {
     $order = ['id' => bin2hex(random_bytes(16)), 'product' => $product['name'], 'buyer' => $email, 'status' => 'awaiting_payment', 'escrow_id' => null, 'webhooks' => []];
     $session = $ketapay->checkoutSessions->create([
         'amount' => $product['price'], // kobo
-        'category' => 'goods',
         'title' => $product['name'],
         'description' => $product['description'],
         'buyer' => ['email' => $email],

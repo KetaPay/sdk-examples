@@ -47,7 +47,6 @@ app.post('/checkout', express.urlencoded({ extended: false }), express.json(), a
   const order = { id: randomUUID(), product: product.name, buyer: req.body.email, status: 'awaiting_payment', escrow_id: null, webhooks: [] }
   const session = await ketapay.checkoutSessions.create({
     amount: product.price, // kobo
-    category: 'goods',
     title: product.name,
     description: product.description,
     buyer: { email: req.body.email },
