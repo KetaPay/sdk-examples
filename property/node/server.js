@@ -73,7 +73,6 @@ app.post('/listings/:id/buy', express.urlencoded({ extended: false }), express.j
   const sale = { id: randomUUID(), title: listing.title, status: 'awaiting_payment', escrow_id: null, webhooks: [] }
   const session = await ketapay.checkoutSessions.create({
     amount: listing.price,
-    category: 'property',
     title: listing.title,
     description: listing.description,
     attachments: listing.documents,

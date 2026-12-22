@@ -51,7 +51,7 @@ scenarios/           what must hold, run against either server
 | Route | What happens |
 | --- | --- |
 | `GET /api/listings/{id}` | The listing and its stages, worked out on the server so they always add up to the price |
-| `POST /listings/{id}/buy` | A checkout session: `category: property`, three `milestones`, the survey plan in `attachments`, the owner as `seller`, `commission` with `max_amount`. A JSON post gets `{ url, return_url }` back instead, for "Pay on this page" |
+| `POST /listings/{id}/buy` | A checkout session: three `milestones`, the survey plan in `attachments`, the owner as `seller`, `commission` with `max_amount`. A JSON post gets `{ url, return_url }` back instead, for "Pay on this page" |
 | `POST /sales/{id}/{owner\|buyer}/code` | KetaPay emails that person a one-time code |
 | `POST /sales/{id}/owner/deliver` | With the owner's code: hands over the current stage, with a note and a document link |
 | `POST /sales/{id}/buyer/accept` | With the buyer's code: accepts the stage and pays the owner for it |

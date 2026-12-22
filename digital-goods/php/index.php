@@ -104,7 +104,6 @@ try {
         $order = ['id' => bin2hex(random_bytes(16)), 'product' => $id, 'buyer' => $email, 'status' => 'awaiting_payment', 'escrow_id' => null, 'webhooks' => []];
         $session = $ketapay->checkoutSessions->create([
             'amount' => $product['price'],
-            'category' => 'digital',
             'title' => $product['name'],
             'description' => $product['description'],
             'buyer' => ['email' => $email],

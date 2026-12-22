@@ -38,7 +38,6 @@ app.post('/projects', express.urlencoded({ extended: false }), express.json(), a
   const project = { id: randomUUID(), status: 'awaiting_payment', escrow_id: null, webhooks: [] }
   const session = await ketapay.checkoutSessions.create({
     amount: 200_000_000, // kobo: ₦2,000,000, the sum of the stages
-    category: 'services',
     title: 'Company website',
     description: 'Five-page marketing site: design, build on Next.js, and launch on the client domain.',
     milestones: [

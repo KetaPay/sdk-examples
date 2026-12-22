@@ -39,7 +39,7 @@ scenarios/           what must hold, run against either server
 
 | Route | What happens |
 | --- | --- |
-| `POST /checkout` | A checkout session with `category: digital` and no `seller`, then a redirect to pay. A JSON post gets `{ url, return_url }` back instead, for "Pay on this page" |
+| `POST /checkout` | A checkout session with no `seller`, then a redirect to pay. A JSON post gets `{ url, return_url }` back instead, for "Pay on this page" |
 | `POST /webhooks` | `escrow.funded`: delivers the milestone with the key alone, once, however often it arrives. `escrow.completed` and `escrow.refunded` update the order |
 | `GET /orders/{id}/download` | The file, only once delivered and never after a refund |
 | `POST /orders/{id}/buyer/code`, `/confirm` | The buyer confirms it works with a one-time code: the milestone is released with their token |
